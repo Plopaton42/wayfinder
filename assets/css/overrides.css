@@ -27,9 +27,11 @@ mark{background:none;color:var(--blue);font-weight:650;padding:0;border-radius:0
 @media(max-width:640px){.gsteps{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.gsteps li{flex:none}.gsteps li.done button{max-width:52vw}}
 .gsteps li.done button em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
 
-/* le bloc du guide centré dans la hauteur tant qu'il est court (étapes 1 et 2) */
-.gwrap.mid{min-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)) - 236px);display:flex;flex-direction:column;justify-content:center}
-.gwrap.mid>.ghead{margin-bottom:28px}
+/* le guide garde la même géométrie à chaque étape : un emplacement fixe pour le fil d'étapes, puis le titre toujours à la même hauteur */
+.gwrap{padding-top:clamp(0px,6vh,64px)}
+.gslot{height:42px;margin-bottom:22px;display:flex;align-items:center;justify-content:center}
+.gslot .gsteps{margin:0}
+.gwrap .ghead h1{min-height:1.15em}
 /* questions qui défilent dans la barre de recherche */
 .rph{position:absolute;inset:0;display:flex;align-items:center;gap:.32em;font-size:16.5px;color:var(--mut);pointer-events:none;overflow:hidden;white-space:nowrap}
 .qwrap.has .rph{display:none}

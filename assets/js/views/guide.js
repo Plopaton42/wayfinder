@@ -24,7 +24,7 @@ function runTyping(){
 /* ---------- Le guide : page de résultat quand on cherche ---------- */
 function resultsPage(f){
  const ans=qaAnswer(),qs=qaMatches().filter(m=>!ans||m.x!==ans).slice(0,4);
- let h=`<div class="ghead"><button type="button" class="gback" data-gq>← Revenir aux thèmes</button></div>`;
+ let h='';
  if(ans){h+=answerBlock(ans,f);const others=f.ranked.filter(o=>!qaTargets(ans).some(t=>t.id===o.id)).slice(0,6);if(others.length)h+=`<details class="amore"><summary>Voir aussi ${plural(others.length,'autre résultat')}</summary><div class="glist">${others.map(o=>prow(o,f,true)).join('')}</div></details>`}
  else{
   const res=f.ranked.slice(0,12);
@@ -48,7 +48,7 @@ function viewGuide(f){
  const picked=[guide.p?(PLAIN[guide.p]||[PB[guide.p].n])[0]:'',guide.z&&guide.z!=='*'?guide.z:guide.z==='*'?'Tout voir':''];
  const back=[' data-gp=""',' data-gz=""',''];
  const steps=['Thème','Précision','Dashboard'].map((s,i)=>{const done=i+1<step&&!f.searching,lab=done&&picked[i]?picked[i]:s;return done?`<li class="done"><button type="button"${back[i]} title="Revenir à cette étape"><span>✓</span><em>${esc(lab)}</em></button></li>`:`<li class="${i+1===step?'cur':''}"><span>${i+1}</span>${s}</li>`}).join('<li class="gsep" aria-hidden="true">›</li>');
- let h=step>1&&!f.searching?`<ol class="gsteps" aria-label="Étapes">${steps}</ol>`:'';
+ let h=`<div class="gslot">${f.searching?'<button type="button" class="gback" data-gq>← Revenir aux thèmes</button>':step>1?`<ol class="gsteps" aria-label="Étapes">${steps}</ol>`:''}</div>`;
  if(f.searching){h+=resultsPage(f);
  }else if(!guide.p){
   h+=`<div class="ghead"><h1>Que voulez-vous suivre ?</h1><p>Choisissez ce qui ressemble le plus à votre question. Pas besoin de connaître le nom du dashboard.</p></div>
@@ -62,5 +62,4 @@ function viewGuide(f){
   h+=`<div class="ghead"><h1>${guide.z==='*'?esc(p.n):esc(guide.z)}</h1><p>${plural(its.filter(o=>o.kind==='dash').length,'dashboard')} à ouvrir${its.some(o=>o.kind==='slot')?', et les catégories encore vides pour savoir quoi demander':''}.</p></div><div class="glist">${its.map(o=>prow(o,f,true)).join('')}</div>`;
  }
  $('guide').innerHTML=h;
- $('guide').classList.toggle('mid',!f.searching&&!guide.z);
 }
