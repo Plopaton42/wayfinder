@@ -1,10 +1,12 @@
 /* ajustements propres à cette version : nav à deux onglets, catégories vides, mots trouvés */
-/* onglets Guide / Explorateur en haut à droite, à côté du mode clair/sombre */
-.right{align-items:center}
-.right .nav{min-height:44px;border:0}
-.nav button{min-height:36px;padding:0 14px}
-.nav button span{display:inline}
-@media(max-width:720px){.nav button span{display:none}.nav button{padding:0 11px}}
+/* onglets Guide / Explorateur et mode clair/sombre réunis dans une même capsule, comme la barre de recherche */
+.tbar{display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px}
+.tbar .nav{min-height:44px;background:light-dark(#ffffff8c,#ffffff12);border:1px solid var(--line)}
+.tbar .nav button{min-height:34px;padding:0 14px}
+.tbar .nav button span{display:inline}
+.tbar .roundb{width:46px;height:46px;background:light-dark(#ffffff8c,#ffffff12);border:1px solid var(--line);box-shadow:none}
+.tbar .roundb:hover{color:var(--blue)}
+@media(max-width:720px){.tbar .nav button span{display:none}.tbar .nav button{padding:0 11px}.tbar .roundb{width:44px;height:44px}}
 /* le dock ne porte plus que la recherche */
 .dock{width:min(720px,calc(100% - 24px))!important}
 .dock .sfield{flex:1}
@@ -24,3 +26,17 @@ mark{background:none;color:var(--blue);font-weight:650;padding:0;border-radius:0
 .gsteps li.done button>span~*{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:640px){.gsteps{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.gsteps li{flex:none}.gsteps li.done button{max-width:52vw}}
 .gsteps li.done button em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+
+/* le bloc du guide centré dans la hauteur tant qu'il est court (étapes 1 et 2) */
+.gwrap.mid{min-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)) - 236px);display:flex;flex-direction:column;justify-content:center}
+.gwrap.mid>.ghead{margin-bottom:28px}
+/* questions qui défilent dans la barre de recherche */
+.rph{position:absolute;inset:0;display:flex;align-items:center;gap:.32em;font-size:16.5px;color:var(--mut);pointer-events:none;overflow:hidden;white-space:nowrap}
+.qwrap.has .rph{display:none}
+.rph-q{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink);opacity:.5}
+.rph-q.out{animation:phOut .28s ease-in forwards}
+.rph-q.in{animation:phIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes phOut{to{opacity:0;transform:translateY(-70%);filter:blur(3px)}}
+@keyframes phIn{from{opacity:0;transform:translateY(70%);filter:blur(3px)}to{opacity:.5;transform:none;filter:none}}
+@media(max-width:640px){.rph-l{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}

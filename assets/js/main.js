@@ -16,7 +16,7 @@ const remember=u=>{recent=[u,...recent.filter(x=>x!==u)].slice(0,4);store('bibAn
 /* ---------- Rendu ---------- */
 function render(){
  const f=focusOf();
- $('clr').hidden=!st.q;
+ $('clr').hidden=!st.q;$('qwrap').classList.toggle('has',!!st.q);
  const ans=qaAnswer(),ns=f.ids.size-f.dashCount;
  $('cnt').textContent=ans?'réponse prête':f.active?(f.ids.size?(f.dashCount?plural(f.dashCount,'dashboard'):'')+(f.dashCount&&ns?' · ':'')+(ns?ns+(ns>1?' catégories vides':' catégorie vide'):''):'aucun résultat'):plural(D.length,'dashboard');
  paintNav();paintMode();
@@ -52,6 +52,7 @@ $('q').addEventListener('click',()=>{openSugg();paintGhost()});
 $('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('sugg').contains(document.activeElement)&&document.activeElement!==$('q'))closeSugg()},120));
 $('sugg').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('q').addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&!e.shiftKey&&!st.q&&rot.cur){e.preventDefault();setQ(rot.cur);return}
  const c=$('ghost').dataset.c||'';
  if((e.key==='Tab'&&!e.shiftKey||e.key==='ArrowRight'&&e.target.selectionStart===e.target.value.length)&&c){e.preventDefault();const full=$('ghost').dataset.full;setQ(full||st.q+c);return}
  if(e.key==='ArrowDown'){e.preventDefault();if(!sg.open)openSugg();moveSel(1);return}
@@ -72,5 +73,13 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keydown',exKey);
 addEventListener('resize',paintNav);
 document.fonts?.ready?.then(paintNav);
-if(QA[0])$('q').placeholder='Posez votre question : '+QA[0].q.charAt(0).toLowerCase()+QA[0].q.slice(1);
+/* barre de recherche : des questions défilent tant que le champ est vide ; Tab reprend celle affichée */
+const rot={i:0,order:[],cur:''};
+function rotNext(first){
+ if(!QA.length)return;if(!rot.order.length)rot.order=QA.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const x=QA[rot.order[rot.i++%rot.order.length]],el=$('rphq'),t=x.q.charAt(0).toLowerCase()+x.q.slice(1);rot.cur=x.q;
+ if(first||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}
+ el.classList.remove('in');el.classList.add('out');setTimeout(()=>{el.textContent=t;el.classList.remove('out');el.classList.add('in')},280);
+}
+rotNext(true);setInterval(()=>{if(!st.q&&!document.hidden)rotNext()},3600);
 render();

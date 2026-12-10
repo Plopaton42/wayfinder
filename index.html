@@ -21,7 +21,7 @@
 <div class="bgfx" aria-hidden="true"></div>
 <header class="top">
  <div class="brand glass"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>Guide analytics</b><span>Trouver le bon dashboard</span></div></div>
- <div class="right"><div class="nav glass" role="tablist" aria-label="Affichage" id="nav"><span class="pill" id="pill"></span></div><button type="button" class="roundb glass" id="mode"></button></div>
+ <div class="right"><div class="tbar glass"><div class="nav" role="tablist" aria-label="Affichage" id="nav"><span class="pill" id="pill"></span></div><button type="button" class="roundb" id="mode"></button></div></div>
 </header>
 <main>
 <section class="scrollv" id="vGuide" aria-label="Le guide"><div class="gwrap" id="guide"><p class="boot" id="boot">Chargement…</p></div></section>
@@ -30,8 +30,8 @@
 <div class="sugg glass" id="sugg" role="listbox" aria-label="Suggestions"></div>
 <div class="dock glass" role="search">
  <label class="sfield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <span class="qwrap"><span class="ghost" id="ghost" aria-hidden="true"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Posez votre question…" aria-label="Poser une question ou rechercher un dashboard" role="combobox" aria-controls="sugg" aria-autocomplete="both"></span><kbd class="kbdk" aria-hidden="true">⌘K</kbd>
-  <span class="cnt" id="cnt" aria-live="polite"></span>
+  <span class="qwrap" id="qwrap"><span class="rph" id="rph" aria-hidden="true"><span class="rph-l">Posez votre question :</span><span class="rph-q" id="rphq">…</span></span><span class="ghost" id="ghost" aria-hidden="true"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="" aria-label="Poser une question ou rechercher un dashboard" role="combobox" aria-controls="sugg" aria-autocomplete="both"></span>
+  <span class="sr" id="cnt" aria-live="polite"></span>
   <button type="button" id="clr" aria-label="Effacer la recherche" hidden>×</button>
  </label>
 </div>

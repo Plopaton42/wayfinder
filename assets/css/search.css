@@ -38,9 +38,6 @@
 .sfield::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ba),transparent 0 70%,#5aa9ff 82%,#005ab8 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
 .sfield:focus-within::before{opacity:1;animation:beam 3.2s linear infinite}
 @keyframes beam{to{--ba:360deg}}
-.kbdk{font:600 11px/1 inherit;padding:4px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.sfield:focus-within .kbdk{display:none}
-@media(max-width:900px){.kbdk{display:none}}
 /* questions dans le panneau */
 .sres.sq .qi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--blue);font-weight:800}
 .sres.sq.best .qi{color:#fff;background:linear-gradient(135deg,#2f86f0,#9a63f1)}

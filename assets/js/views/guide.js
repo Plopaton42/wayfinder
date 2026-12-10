@@ -62,4 +62,5 @@ function viewGuide(f){
   h+=`<div class="ghead"><h1>${guide.z==='*'?esc(p.n):esc(guide.z)}</h1><p>${plural(its.filter(o=>o.kind==='dash').length,'dashboard')} à ouvrir${its.some(o=>o.kind==='slot')?', et les catégories encore vides pour savoir quoi demander':''}.</p></div><div class="glist">${its.map(o=>prow(o,f,true)).join('')}</div>`;
  }
  $('guide').innerHTML=h;
+ $('guide').classList.toggle('mid',!f.searching&&!guide.z);
 }
