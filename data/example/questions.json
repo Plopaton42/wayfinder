@@ -1,0 +1,33 @@
+[
+  {
+    "question": "Où voir les avis des clients ?",
+    "variants": [
+      "avis clients",
+      "notes clients"
+    ],
+    "keywords": [
+      "avis",
+      "notes",
+      "clients"
+    ],
+    "targets": [
+      "d02"
+    ],
+    "answer": "Les avis sont dans « Avis clients », zone Satisfaction."
+  },
+  {
+    "question": "Quel est le panier moyen ?",
+    "variants": [
+      "panier moyen"
+    ],
+    "keywords": [
+      "panier",
+      "moyen"
+    ],
+    "targets": [
+      "slot:ventes:Panier moyen",
+      "d01"
+    ],
+    "answer": "Le panier moyen est prévu dans la zone Ventes, sans dashboard pour l'instant. En attendant, ouvrez « Ventes mensuelles »."
+  }
+]

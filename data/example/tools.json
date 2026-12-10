@@ -1,0 +1,12 @@
+{
+  "bi": {
+    "name": "Outil BI",
+    "letter": "B",
+    "color": "#0071dc"
+  },
+  "web": {
+    "name": "Web analytics",
+    "letter": "W",
+    "color": "#db2909"
+  }
+}

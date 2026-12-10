@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ventes",
+    "name": "Ventes",
+    "short": "Ventes",
+    "mapName": "Sales",
+    "description": "Chiffre d'affaires, ventes mensuelles",
+    "color": "#ec4a7b"
+  },
+  {
+    "id": "clients",
+    "name": "Satisfaction client",
+    "short": "Clients",
+    "mapName": "Customers",
+    "description": "Avis, satisfaction",
+    "color": "#0976db"
+  }
+]

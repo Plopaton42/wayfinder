@@ -1,0 +1,44 @@
+[
+  {
+    "id": "d01",
+    "title": "Ventes mensuelles",
+    "pole": "ventes",
+    "zone": "Ventes",
+    "tool": "bi",
+    "url": "https://example.com/ventes",
+    "description": "Évolution des ventes mois par mois.",
+    "keywords": "ca chiffre affaires",
+    "owner": "",
+    "access": "",
+    "verified": true,
+    "note": ""
+  },
+  {
+    "id": "d02",
+    "title": "Avis clients",
+    "pole": "clients",
+    "zone": "Satisfaction",
+    "tool": "bi",
+    "url": "https://example.com/avis",
+    "description": "Notes et avis laissés par les clients.",
+    "keywords": "avis notes",
+    "owner": "",
+    "access": "",
+    "verified": false,
+    "note": ""
+  },
+  {
+    "id": "d03",
+    "title": "Visites du site",
+    "pole": "ventes",
+    "zone": "Web",
+    "tool": "web",
+    "url": "https://example.com/visites",
+    "description": "Visites et sources de trafic.",
+    "keywords": "trafic audience",
+    "owner": "",
+    "access": "",
+    "verified": false,
+    "note": ""
+  }
+]

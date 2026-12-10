@@ -1,0 +1,21 @@
+.scrollv{position:fixed;inset:0;z-index:1;overflow:auto;padding:calc(max(14px,env(safe-area-inset-top)) + 76px) max(20px,env(safe-area-inset-right)) calc(max(16px,env(safe-area-inset-bottom)) + 120px) max(20px,env(safe-area-inset-left));scroll-behavior:smooth}
+mark{background:light-dark(#fdde9f,#6b5200);color:inherit;border-radius:3px;padding:0 1px}
+.dock{position:fixed;z-index:25;left:50%;translate:-50% 0;bottom:max(16px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 24px));display:flex;align-items:center;gap:8px;border-radius:999px;padding:7px}
+.sfield{flex:1;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;min-height:50px;border-radius:999px;background:light-dark(#ffffff8c,#ffffff12);border:1px solid var(--line)}
+.sfield:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--tint)}
+.sfield>svg{width:19px;height:19px;color:var(--mut)}
+#q{flex:1;border:0;background:none;outline:none;font-size:16.5px;height:48px}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#q::placeholder{color:var(--mut)}
+.cnt{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+#clr{width:32px;height:32px;border-radius:50%;border:0;background:var(--tint);cursor:pointer;font-size:17px;line-height:1;color:var(--ink)}
+.nav{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:light-dark(#ffffff8c,#ffffff12);border:1px solid var(--line)}
+.nav .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--solid);box-shadow:0 2px 10px light-dark(#0c1b3522,#0009),inset 0 1px 0 light-dark(#fff,#ffffff22);transition:transform .45s cubic-bezier(.34,1.45,.5,1),width .45s cubic-bezier(.34,1.45,.5,1)}
+.nav button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:999px;padding:0 14px;min-height:42px;cursor:pointer;color:var(--mut);font-size:14px;font-weight:600;transition:color .3s}
+.nav button svg{width:19px;height:19px;transition:transform .45s cubic-bezier(.34,1.45,.5,1)}
+.nav button[aria-selected=true]{color:var(--blue)}
+.nav button[aria-selected=true] svg{transform:scale(1.12)}
+.nav button span{transition:opacity .3s}
+@media(max-width:720px){.nav button span{display:none}.nav button{padding:0 12px}.cnt{display:none}}
+.toast{position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px);border-radius:999px;padding:10px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}

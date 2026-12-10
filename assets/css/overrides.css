@@ -1,0 +1,9 @@
+/* ajustements propres à cette version : nav à deux onglets, catégories vides, mots trouvés */
+.nav button span{display:inline!important}
+.nav button{padding:0 16px!important}
+.dock{width:min(820px,calc(100% - 24px))!important}
+.ic.slotic{background:transparent;color:var(--mut)}
+.zone{display:grid;gap:8px;padding:10px;border-radius:16px;border:1px solid var(--line);background:light-dark(#ffffff66,#ffffff08)}
+.fbody>.zone:only-child{padding:0;border:0;background:none}
+mark{background:none;color:var(--blue);font-weight:650;padding:0;border-radius:0;box-shadow:inset 0 -.3em 0 color-mix(in srgb,var(--blue) 14%,transparent)}
+.xr.sel mark{color:#fff;box-shadow:inset 0 -.3em 0 #ffffff40}

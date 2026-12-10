@@ -1,0 +1,27 @@
+{
+  "zoneAliases": {},
+  "tree": {
+    "ventes": [
+      {
+        "zone": "Ventes",
+        "items": [
+          {
+            "title": "Panier moyen",
+            "linkInMap": false
+          }
+        ]
+      }
+    ],
+    "clients": [
+      {
+        "zone": "Satisfaction",
+        "items": [
+          {
+            "title": "Réclamations",
+            "linkInMap": true
+          }
+        ]
+      }
+    ]
+  }
+}

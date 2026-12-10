@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+# données en clair : jamais publiées, seul data/vault.json est commité
+data/private/
