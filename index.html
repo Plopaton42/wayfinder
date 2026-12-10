@@ -21,7 +21,7 @@
 <div class="bgfx" aria-hidden="true"></div>
 <header class="top">
  <div class="brand glass"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>Guide analytics</b><span>Trouver le bon dashboard</span></div></div>
- <div class="right"><button type="button" class="roundb glass" id="mode"></button></div>
+ <div class="right"><div class="nav glass" role="tablist" aria-label="Affichage" id="nav"><span class="pill" id="pill"></span></div><button type="button" class="roundb glass" id="mode"></button></div>
 </header>
 <main>
 <section class="scrollv" id="vGuide" aria-label="Le guide"><div class="gwrap" id="guide"><p class="boot" id="boot">Chargement…</p></div></section>
@@ -34,7 +34,6 @@
   <span class="cnt" id="cnt" aria-live="polite"></span>
   <button type="button" id="clr" aria-label="Effacer la recherche" hidden>×</button>
  </label>
- <div class="nav" role="tablist" aria-label="Affichage" id="nav"><span class="pill" id="pill"></span></div>
 </div>
 <div class="toast glass" id="toast" role="status"></div>
 <div class="lock" id="lock" hidden><form class="lockcard glass" id="lockForm" autocomplete="off"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h1>Guide analytics</h1><p>Entrez le code d'accès partagé par l'équipe.</p><input type="password" id="lockIn" aria-label="Code d'accès" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="lockKeep" checked> Se souvenir sur cet ordinateur</label><button type="submit" id="lockBtn">Entrer</button><div class="lockerr" id="lockErr" role="alert"></div></form></div>

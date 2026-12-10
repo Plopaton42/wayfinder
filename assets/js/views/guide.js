@@ -45,21 +45,21 @@ function prow(o,f,big){const dash=o.kind==='dash',u=dash&&safeUrl(o.u),p=PB[o.p]
  return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${inner}${repBtn(o)}</a>`:`<button type="button" class="${cls}" data-slot="${esc(o.id)}" data-id="${esc(o.id)}">${inner}</button>`}
 function viewGuide(f){
  const step=f.searching?3:guide.z?3:guide.p?2:1;
- const steps=['Thème','Précision','Dashboard'].map((s,i)=>`<li class="${i+1<step?'done':i+1===step?'cur':''}"><span>${i+1<step?'✓':i+1}</span>${s}</li>`).join('');
- let h=`<ol class="gsteps">${steps}</ol>`;
+ const picked=[guide.p?(PLAIN[guide.p]||[PB[guide.p].n])[0]:'',guide.z&&guide.z!=='*'?guide.z:guide.z==='*'?'Tout voir':''];
+ const back=[' data-gp=""',' data-gz=""',''];
+ const steps=['Thème','Précision','Dashboard'].map((s,i)=>{const done=i+1<step&&!f.searching,lab=done&&picked[i]?picked[i]:s;return done?`<li class="done"><button type="button"${back[i]} title="Revenir à cette étape"><span>✓</span><em>${esc(lab)}</em></button></li>`:`<li class="${i+1===step?'cur':''}"><span>${i+1}</span>${s}</li>`}).join('<li class="gsep" aria-hidden="true">›</li>');
+ let h=step>1&&!f.searching?`<ol class="gsteps" aria-label="Étapes">${steps}</ol>`:'';
  if(f.searching){h+=resultsPage(f);
  }else if(!guide.p){
   h+=`<div class="ghead"><h1>Que voulez-vous suivre ?</h1><p>Choisissez ce qui ressemble le plus à votre question. Pas besoin de connaître le nom du dashboard.</p></div>
-  <div class="gcards">${P.map((p,i)=>{const [t,sub,ic]=PLAIN[p.id]||[p.n,'',''];const nd=D.filter(d=>d.p===p.id).length;return `<button type="button" class="gcard" data-gp="${p.id}" style="--pc:${p.c};--i:${i}"><span class="gic">${sv(ic)}</span><b>${esc(t)}</b><small>${esc(sub)}</small><em>${nd?plural(nd,'dashboard'):'bientôt'}</em></button>`}).join('')}</div>
-  <div class="gfaq"><span>Ou posez directement une question</span>${QA.slice(0,8).map(x=>`<button type="button" class="kw" data-ask="${esc(x.q)}">${esc(x.q)}</button>`).join('')}</div>`;
+  <div class="gcards">${P.map((p,i)=>{const [t,sub,ic]=PLAIN[p.id]||[p.n,'',''];const nd=D.filter(d=>d.p===p.id).length;return `<button type="button" class="gcard" data-gp="${p.id}" style="--pc:${p.c};--i:${i}"><span class="gic">${sv(ic)}</span><b>${esc(t)}</b><small>${esc(sub)}</small><em>${nd?plural(nd,'dashboard'):'bientôt'}</em></button>`}).join('')}</div>`;
  }else if(!guide.z){
   const p=PB[guide.p],items=ITEMS.filter(o=>o.p===p.id),zones=zonesOf(p.id).map(z=>({z,items:items.filter(o=>o.z===z)})).filter(x=>x.items.length);
-  h+=`<div class="ghead"><button type="button" class="gback" data-gp="">← Changer de thème</button><h1>${esc((PLAIN[p.id]||[p.n])[0])} : plus précisément ?</h1><p>${esc(p.n)}</p></div>
+  h+=`<div class="ghead"><h1>${esc((PLAIN[p.id]||[p.n])[0])} : plus précisément ?</h1><p>${esc(p.n)}</p></div>
   <div class="gzones">${zones.map((zn,i)=>{const nd=zn.items.filter(o=>o.kind==='dash').length;return `<button type="button" class="gzone" data-gz="${esc(zn.z)}" style="--pc:${p.c};--i:${i}"><b>${esc(zn.z)}</b><small>${esc(zn.items.slice(0,3).map(o=>o.t).join(', '))}${zn.items.length>3?'…':''}</small><em>${nd?plural(nd,'dashboard'):'pas encore de dashboard'}</em></button>`}).join('')}<button type="button" class="gzone all" data-gz="*" style="--pc:${p.c}"><b>Tout voir</b><small>Les ${items.length} éléments de ce thème</small></button></div>`;
  }else{
   const p=PB[guide.p],its=ITEMS.filter(o=>o.p===p.id&&(guide.z==='*'||o.z===guide.z)).sort((a,b)=>(a.kind===b.kind?0:a.kind==='dash'?-1:1));
-  h+=`<div class="ghead"><button type="button" class="gback" data-gz="">← ${esc(p.n)}</button><h1>${guide.z==='*'?esc(p.n):esc(guide.z)}</h1><p>${plural(its.filter(o=>o.kind==='dash').length,'dashboard')} à ouvrir${its.some(o=>o.kind==='slot')?', et les catégories encore vides pour savoir quoi demander':''}.</p></div><div class="glist">${its.map(o=>prow(o,f,true)).join('')}</div>`;
+  h+=`<div class="ghead"><h1>${guide.z==='*'?esc(p.n):esc(guide.z)}</h1><p>${plural(its.filter(o=>o.kind==='dash').length,'dashboard')} à ouvrir${its.some(o=>o.kind==='slot')?', et les catégories encore vides pour savoir quoi demander':''}.</p></div><div class="glist">${its.map(o=>prow(o,f,true)).join('')}</div>`;
  }
- h+=`<p class="ghelp">Toujours perdu ? Posez votre question dans la barre en bas, comme à un collègue${QA.length?' : '+QA.slice(0,2).map(x=>'« '+esc(x.q.charAt(0).toLowerCase()+x.q.slice(1))+' »').join(', ')+'…':'.'}</p>`;
  $('guide').innerHTML=h;
 }

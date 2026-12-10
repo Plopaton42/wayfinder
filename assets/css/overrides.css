@@ -1,9 +1,26 @@
 /* ajustements propres à cette version : nav à deux onglets, catégories vides, mots trouvés */
-.nav button span{display:inline!important}
-.nav button{padding:0 16px!important}
-.dock{width:min(820px,calc(100% - 24px))!important}
+/* onglets Guide / Explorateur en haut à droite, à côté du mode clair/sombre */
+.right{align-items:center}
+.right .nav{min-height:44px;border:0}
+.nav button{min-height:36px;padding:0 14px}
+.nav button span{display:inline}
+@media(max-width:720px){.nav button span{display:none}.nav button{padding:0 11px}}
+/* le dock ne porte plus que la recherche */
+.dock{width:min(720px,calc(100% - 24px))!important}
+.dock .sfield{flex:1}
+/* fil d'étapes : n'apparaît qu'à partir de l'étape 2, les étapes faites montrent le choix et ramènent en arrière */
+.gsteps{align-items:center}
+.gsteps .gsep{border:0;background:none;padding:0;color:var(--mut)}
+.gsteps li.done{padding:0;border:0;background:none}
+.gsteps li.done button{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);padding:6px 12px 6px 6px;border-radius:999px;background:light-dark(#ffffff8c,#ffffff0d);border:1px solid var(--line);cursor:pointer;max-width:280px}
+.gsteps li.done button:hover{border-color:var(--blue);color:var(--blue)}
+.gsteps li.done button span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;background:light-dark(#d9f2df,#163a22);color:light-dark(#1d7a35,#8ee0a2)}
 .ic.slotic{background:transparent;color:var(--mut)}
 .zone{display:grid;gap:8px;padding:10px;border-radius:16px;border:1px solid var(--line);background:light-dark(#ffffff66,#ffffff08)}
 .fbody>.zone:only-child{padding:0;border:0;background:none}
 mark{background:none;color:var(--blue);font-weight:650;padding:0;border-radius:0;box-shadow:inset 0 -.3em 0 color-mix(in srgb,var(--blue) 14%,transparent)}
 .xr.sel mark{color:#fff;box-shadow:inset 0 -.3em 0 #ffffff40}
+.gsteps li.done button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;display:flex}
+.gsteps li.done button>span~*{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.gsteps{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.gsteps li{flex:none}.gsteps li.done button{max-width:52vw}}
+.gsteps li.done button em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
