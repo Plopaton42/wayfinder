@@ -22,7 +22,7 @@ index.html                 la page, sans logique ni contenu
 assets/css/                base, mise en page, recherche, guide, explorateur, écran d'accès
 assets/js/
   boot.js                  ouvre le coffre puis charge les scripts dans l'ordre
-  core/                    état, outils, catalogue (données + catégories vides)
+  core/                    langues, état, outils, catalogue (données + catégories vides)
   search/                  moteur de recherche, reconnaissance des questions
   views/                   le guide, l'explorateur
   ui/searchbar.js          complétion, suggestions, clavier
@@ -64,7 +64,14 @@ Le code d'accès est demandé au clavier ou lu dans la variable `VAULT_KEY`. Pou
 
 La réponse s'affiche quand on pose une vraie question, avec un mot interrogatif, un point d'interrogation ou au moins trois mots. Un mot seul lance la recherche classique, et la question est alors proposée en suggestion.
 
-**Les synonymes** sont des groupes de mots en minuscules et sans accents, dans `synonyms.json`.
+**Les synonymes** sont des groupes de mots en minuscules et sans accents, dans `synonyms.json`. Un groupe peut mélanger les langues : une recherche trouve alors la catégorie quelle que soit la langue employée.
+
+**Les langues.** L'interface existe en français, néerlandais, italien, espagnol et portugais. Le choix se fait dans la capsule en haut à droite (ou sur l'écran d'accès) et reste mémorisé ; sans choix, la langue du navigateur est prise, sinon le français. Les textes de l'interface sont dans `assets/js/core/i18n.js`. Le contenu traduit est dans `i18n.json`, une entrée par langue :
+
+* `terms` : la traduction d'un texte exact du contenu (nom de pôle, zone, catégorie, description, thème) ;
+* `questions` : les questions dans le même ordre que `questions.json`, avec `question`, `variants`, `keywords` et `answer`. Les cibles restent celles de la version française.
+
+Un texte sans traduction s'affiche en français. Les titres des dashboards ne sont pas traduits.
 
 ## Lancer en local
 

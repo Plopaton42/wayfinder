@@ -1,9 +1,9 @@
 // Vérifie la cohérence des données : `node scripts/validate.mjs [dossier]` (par défaut data/private, sinon data/example)
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-export const FILES = ['poles', 'tools', 'dashboards', 'map', 'synonyms', 'themes', 'questions'];
+export const FILES = ['poles', 'tools', 'dashboards', 'map', 'synonyms', 'themes', 'questions', 'i18n'];
 
-export function validate({ poles, tools, dashboards, map, synonyms, themes, questions }) {
+export function validate({ poles, tools, dashboards, map, synonyms, themes, questions, i18n = {} }) {
 const errors = [], err = m => errors.push(m);
 const poleIds = new Set(poles.map(p => p.id));
 
@@ -36,6 +36,15 @@ for (const q of questions) {
     else if (!seen.has(t)) err(`Question « ${q.question} » : dashboard introuvable ${t}`);
   }
 }
+const LANGS = ['nl', 'it', 'es', 'pt'];
+for (const [l, t] of Object.entries(i18n)) {
+  if (!LANGS.includes(l)) { err(`i18n.json : langue inconnue « ${l} »`); continue; }
+  if (t.terms && typeof t.terms !== 'object') err(`i18n.json : ${l}.terms doit être un objet`);
+  if (t.questions) {
+    if (t.questions.length !== questions.length) err(`i18n.json : ${l} a ${t.questions.length} questions au lieu de ${questions.length}`);
+    t.questions.forEach((q, i) => { if (!q.question?.trim() || !q.answer?.trim()) err(`i18n.json : ${l}, question ${i + 1} sans texte ou sans réponse`); });
+  }
+}
 return errors;
 }
 
@@ -44,5 +53,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bundle = Object.fromEntries(FILES.map(f => [f, JSON.parse(readFileSync(new URL(`../${dir}/${f}.json`, import.meta.url), 'utf8'))]));
   const errors = validate(bundle);
   if (errors.length) { console.error(`✗ ${errors.length} problème(s) dans ${dir} :\n` + errors.map(e => '  • ' + e).join('\n')); process.exit(1); }
-  console.log(`✓ ${dir} : ${bundle.poles.length} pôles, ${bundle.dashboards.length} dashboards, ${bundle.questions.length} questions, ${bundle.synonyms.length} groupes de synonymes.`);
+  console.log(`✓ ${dir} : ${bundle.poles.length} pôles, ${bundle.dashboards.length} dashboards, ${bundle.questions.length} questions, ${bundle.synonyms.length} groupes de synonymes, ${Object.keys(bundle.i18n).length + 1} langue(s).`);
 }
